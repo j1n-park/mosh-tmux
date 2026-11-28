@@ -75,6 +75,9 @@ Tmux copy mode sends selections to your **local** system clipboard via OSC 52.
 This requires Mosh **1.4.0 or newer on both ends** and a local terminal that
 allows OSC 52 clipboard writes.
 
+The tmux configuration explicitly selects the clipboard in OSC 52 sequences,
+as required by Mosh 1.4.
+
 After reinstalling the config on the remote host, reload it inside tmux with
 `tmux source-file ~/.tmux.conf`, then disconnect and reconnect with `mosh-tmux`.
 Drag to select text in a pane and release to copy, or enter copy mode with
