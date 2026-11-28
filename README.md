@@ -68,3 +68,18 @@ Show the helper usage:
 ```sh
 mosh-tmux --help
 ```
+
+## Clipboard
+
+Tmux copy mode sends selections to your **local** system clipboard via OSC 52.
+This requires Mosh **1.4.0 or newer on both ends** and a local terminal that
+allows OSC 52 clipboard writes.
+
+After reinstalling the config on the remote host, reload it inside tmux with
+`tmux source-file ~/.tmux.conf`, then disconnect and reconnect with `mosh-tmux`.
+Drag to select text in a pane and release to copy, or enter copy mode with
+`Ctrl-b [` and use your usual copy-mode keys. Test by pasting into a local app.
+
+To paste local text into the remote pane, use your terminal's normal paste
+shortcut. This does not mirror clipboards or let remote applications directly
+write to your local clipboard through tmux.
