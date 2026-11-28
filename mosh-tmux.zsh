@@ -37,6 +37,9 @@ mosh-tmux() {
 }
 
 if [ -n "$TMUX" ]; then
+  # Mosh sessions may not expose SSH variables for Pi's remote detection.
+  export PI_CLIPBOARD_OSC52=1
+
   tmux set-option -wq @last_command "shell"
 
   preexec() {

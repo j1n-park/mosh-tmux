@@ -83,6 +83,11 @@ After reinstalling the config on the remote host, reload it inside tmux with
 Drag to select text in a pane and release to copy, or enter copy mode with
 `Ctrl-b [` and use your usual copy-mode keys. Test by pasting into a local app.
 
+Pi's `Ctrl+X` and `/copy` also work when Pi is started from a new zsh inside
+tmux: the helper enables `PI_CLIPBOARD_OSC52` so Pi sends its copy over Mosh.
+Restart existing shells and Pi processes after installing. Tmux allows all
+pane applications to write to your local clipboard, so only run trusted
+applications in the session.
+
 To paste local text into the remote pane, use your terminal's normal paste
-shortcut. This does not mirror clipboards or let remote applications directly
-write to your local clipboard through tmux.
+shortcut. This does not continuously mirror clipboards.
